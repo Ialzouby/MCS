@@ -9,3 +9,6 @@ next-env.d.ts
 playwright-report/
 test-results/
 .DS_Store
+
+# Private working source for the course submission
+/Project Report.pdf

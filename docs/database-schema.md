@@ -68,6 +68,6 @@ These run as `security definer` with a pinned `search_path`. Only `service_role`
 | `release_message(message_id)` | Locks a pending or held message, allocates the next conversation sequence, and marks it released. |
 | `handle_new_auth_user()` / `handle_auth_email_confirmed()` | Auth triggers described above. |
 
-## Not yet connected
+## Hosted database and local demonstration
 
-The local demo portal (`src/server/portal`) still uses its own SQLite store. Moving the portal API routes onto these tables, and configuring a custom SMTP sender (Amazon SES per the spec) so verification emails reach any address, are follow-up steps.
+Vercel v0 provisioned the hosted Supabase database, which contains real project data. The hosted auth routes connect to Supabase and read account status from Postgres. The loopback demo in `src/server/portal` uses a separate SQLite store. Its messaging and moderation API routes remain on SQLite in this checkout. Hosted SMTP behavior still needs verification.
