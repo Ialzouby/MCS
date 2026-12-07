@@ -7,7 +7,7 @@ import { communityUrl, contactEmail, newsletterUrl, organization } from '@/conte
 const navigation = [
   { href: '/#support', label: 'Our support' },
   { href: '/resource-library', label: 'Resources' },
-  ...(process.env.MCS_DEMO_MODE === '1' && !process.env.VERCEL ? [{ href: '/community', label: 'Community' }] : []),
+  ...(process.env.MCS_STATIC_PREVIEW === '1' ? [] : [{ href: '/community', label: 'Community' }]),
   { href: '/about-us', label: 'About' },
   { href: '/blog', label: 'Blog' },
   { href: '/contact-us', label: 'Contact' },

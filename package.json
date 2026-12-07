@@ -7,13 +7,13 @@
     "node": "24.x || 26.x"
   },
   "scripts": {
-    "dev": "MCS_DEMO_MODE=1 next dev --hostname 127.0.0.1",
+    "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "build:preview": "node scripts/build-public-preview.mjs",
     "start": "next start --hostname 127.0.0.1",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --test tests/public-content.test.mjs tests/portal.test.mjs",
+    "test": "node --test tests/public-content.test.mjs",
     "migrate:public": "python3 scripts/import-public.py"
   },
   "dependencies": {

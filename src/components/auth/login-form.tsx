@@ -23,7 +23,10 @@ export function LoginForm() {
     setUnconfirmedEmail(null);
     const { error: signInError } = await createClient().auth.signInWithPassword({ email, password });
     setPending(false);
-    if (!signInError) return router.push('/auth/verified');
+    if (!signInError) {
+      router.refresh();
+      return router.push('/community');
+    }
     if (signInError.code === 'email_not_confirmed') {
       setUnconfirmedEmail(email);
       return setError('Please verify your email address before signing in.');
