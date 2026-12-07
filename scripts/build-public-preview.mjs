@@ -9,7 +9,7 @@ mkdirSync(stagingParent, { recursive: true });
 const staging = mkdtempSync(join(stagingParent, 'public-export-'));
 try {
   for (const path of ['package.json', 'package-lock.json', 'tsconfig.json', 'next.config.ts', 'postcss.config.mjs', 'src', 'content', 'public']) {
-    cpSync(join(root, path), join(staging, path), { recursive: true, filter: file => !file.startsWith(join(root, 'src/app/api')) });
+    cpSync(join(root, path), join(staging, path), { recursive: true, filter: file => !file.startsWith(join(root, 'src/app/api')) && !file.startsWith(join(root, 'src/app/auth')) });
   }
   symlinkSync(join(root, 'node_modules'), join(staging, 'node_modules'), 'dir');
   const result = spawnSync(process.execPath, [join(staging, 'node_modules/next/dist/bin/next'), 'build', '--webpack'], {

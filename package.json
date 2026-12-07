@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": "24.x || 26.x" },
+  "engines": {
+    "node": "24.x || 26.x"
+  },
   "scripts": {
     "dev": "MCS_DEMO_MODE=1 next dev --hostname 127.0.0.1",
     "build": "next build",
@@ -15,6 +17,8 @@
     "migrate:public": "python3 scripts/import-public.py"
   },
   "dependencies": {
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.0",
     "lucide-react": "1.55.0",
     "next": "16.4.0",
     "react": "19.3.0",
