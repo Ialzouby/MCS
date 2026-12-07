@@ -178,3 +178,46 @@ button.admin-metric:hover { border-color: #6b9483; background: #f1f6ee; }
 .admin-timeline small { display: block; font-size: .82rem; color: var(--muted); }
 .admin-access-card { max-width: 650px; margin-inline: auto; }
 .admin-access-card .actions { margin-top: 15px; }
+
+.cm-root { min-height: 60vh; }
+.cm-stack { display: flex; flex-direction: column; gap: 1rem; }
+.cm-home { display: flex; flex-direction: column; gap: 1.5rem; max-width: 860px; }
+.cm-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.1rem, 3vw, 1.75rem); }
+.cm-card h2 { font-size: 1.45rem; display: flex; align-items: center; gap: .6rem; }
+.cm-hint { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.cm-optional { color: var(--muted); font-weight: 500; }
+.cm-error { color: #9b2c1f; font-weight: 650; }
+.cm-check { display: flex; align-items: flex-start; gap: .6rem; font-weight: 550; }
+.cm-check input { width: 1.1rem; height: 1.1rem; margin-top: .25rem; accent-color: var(--forest); }
+.cm-fieldset { border: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+.cm-fieldset legend { font-weight: 700; margin-bottom: .4rem; }
+.cm-account { display: flex; align-items: center; flex-wrap: wrap; gap: .9rem; font-weight: 650; }
+.cm-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .5rem; }
+.cm-conversation { display: flex; align-items: center; gap: .8rem; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 10px; font-weight: 700; color: var(--ink); }
+.cm-conversation > span:first-child { flex: 1; }
+.cm-conversation:hover { background: var(--mint); }
+.cm-badge { min-width: 1.6rem; padding: .1rem .5rem; border-radius: 999px; background: var(--gold); color: var(--forest-deep); font-size: .8rem; font-weight: 800; text-align: center; }
+.cm-request { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 10px; }
+.cm-request-name { font-weight: 700; color: var(--ink); }
+.cm-thread { display: flex; flex-direction: column; gap: 1.25rem; max-width: 860px; }
+.cm-thread-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.cm-messages { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .75rem; }
+.cm-message { align-self: flex-start; max-width: min(640px, 92%); background: var(--white); border: 1px solid var(--line); border-radius: 4px var(--radius) var(--radius) var(--radius); padding: .8rem 1rem; display: flex; flex-direction: column; gap: .35rem; }
+.cm-message-own { align-self: flex-end; background: var(--mint); border-radius: var(--radius) 4px var(--radius) var(--radius); }
+.cm-message-meta { display: flex; align-items: baseline; gap: .7rem; font-size: .85rem; }
+.cm-message-meta time { color: var(--muted); }
+.cm-message-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+.cm-message-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: .88rem; }
+.cm-report summary { cursor: pointer; color: var(--muted); font-weight: 650; font-size: .88rem; }
+.cm-report[open] summary { margin-bottom: .6rem; }
+.cm-composer { position: sticky; bottom: 1rem; display: flex; flex-direction: column; gap: .5rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: .75rem; }
+.cm-composer textarea { width: 100%; resize: vertical; border: 1px solid var(--line); border-radius: 10px; padding: .7rem .85rem; font: inherit; background: var(--paper); color: var(--ink); }
+.cm-composer textarea:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+.cm-composer-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.cm-review { display: flex; flex-direction: column; gap: .8rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.cm-review:first-child { border-top: 0; padding-top: 0; }
+.cm-review-head { display: flex; flex-direction: column; gap: .15rem; }
+.cm-answers { display: grid; grid-template-columns: minmax(8rem, 13rem) 1fr; gap: .35rem 1rem; }
+.cm-answers dt { color: var(--muted); font-size: .88rem; font-weight: 700; }
+.cm-answers dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .cm-answers { grid-template-columns: 1fr; } }
