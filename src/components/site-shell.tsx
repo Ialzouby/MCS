@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Heart } from 'lucide-react';
+import { Heart, Phone } from 'lucide-react';
 import { MobileNavigation } from '@/components/mobile-navigation';
 import { communityUrl, contactEmail, newsletterUrl, organization } from '@/content/site';
 
@@ -60,6 +60,7 @@ export function SiteFooter() {
           <a href={newsletterUrl}>Newsletter signup</a>
         </div>
       </div>
+      <p className="footer-urgent"><Phone size={17} aria-hidden="true" /><span>For a medical emergency in the United States, call <a href="tel:911">911</a>. For a mental-health crisis, contact the 988 Suicide &amp; Crisis Lifeline at <a href="tel:988">988</a>.</span></p>
       <div className="footer-end">
         <span>© {new Date().getFullYear()} Muslim Cancer Support</span>
         <span>Founded in North Carolina, USA</span>

@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function PageIntro({ title, subtitle, resource, children }: { title: string; subtitle?: string; resource?: boolean; children?: React.ReactNode }) {
   return <section className="page-intro">
+    <span className="crescent" aria-hidden="true" />
     <div className="container">
       <nav className="breadcrumb" aria-label="Breadcrumb">
         <Link href="/">Home</Link>{resource && <><span aria-hidden="true">/</span><Link href="/resource-library">Resource library</Link></>}
