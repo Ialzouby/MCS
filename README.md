@@ -35,29 +35,53 @@ Next.js App Router, React, and TypeScript power the public site and forms. Publi
 
 The v0 contribution reorganized the homepage into components, refreshed the styling, and restored the floating pill navigation after review. It also provisioned the real Supabase Postgres database used by the Vercel deployment and added Supabase Auth forms and an email callback. The migration defines accounts, applications, conversations, safety cases, sentiment results, outbox jobs, and audit records. In the checked-in code, hosted auth uses a Supabase session and reads account status from Postgres. The optional loopback messaging and moderation routes still use SQLite. [Architecture](docs/architecture.md) · [Database schema](docs/database-schema.md)
 
+```mermaid
+flowchart TB
+    subgraph hosted["Hosted application"]
+        direction LR
+        browser["Visitor or applicant"] --> site["Next.js on Vercel"]
+        content["Bundled resources and downloads"] --> site
+        site -->|"Signup and login"| auth["Supabase Auth"]
+        auth -->|"Email verification callback"| site
+        auth -->|"Account triggers"| pg[("Supabase Postgres<br/>Real project data")]
+        site -->|"Read account status"| pg
+    end
+
+    subgraph demo["Local coursework demo"]
+        direction LR
+        demoUser["Fictional member or reviewer"] --> portal["Community and admin pages"]
+        portal --> api["Loopback API<br/>Session and permission checks"]
+        api --> sqlite[("SQLite<br/>Synthetic fixtures")]
+        api -->|"Queue each new message"| jobs["Screening and sentiment jobs"]
+        jobs -->|"Save hold decisions and labels"| sqlite
+    end
+```
+
+*Figure 1. The hosted auth flow uses Supabase. The checked-in local messaging and admin flows use a separate loopback API, SQLite, and deterministic analysis jobs.*
+
 ### Development through the SDLC
 
-| Area | Engineering decision and evidence |
-| --- | --- |
-| Planning | Start with the existing Squarespace content and a separate gated community. Review the AI-written plan and delegate repeatable content extraction to the agent. [Plan](PLAN.md) · [Published planning preview](https://muslim-cancer-relief-plan-20261206.speckledhatch2.chatgpt.site/) |
-| Requirements | Cover adult and teen needs, a single reviewer, moderated messaging, and sentiment on every new message. Give each requirement a traceable ID. [Requirements](docs/requirements.md) · [Personas and stories](docs/personas.md) |
-| System and UI design | Give public resources a low-friction path. Restrict community access by eligibility and case scope. Use separate queues for screening and sentiment. [Architecture](docs/architecture.md) · [Security](docs/security.md) |
-| Implementation | Advance in four owner-reviewed checkpoints for the public site, accounts and messaging, flags and sentiment, and the admin dashboard. Evaluate v0 as a separate design and hosted-auth iteration. [Release runbook](docs/release-runbook.md) |
-| Testing | Work through the walkthrough and test contract, state, and permission boundaries. The offline suite passed 21 tests on the integrated checkout. Lint passed. Full type checking remains unverified because the registry was unreachable for the new Supabase dependencies. Previous Chromium evidence covers the loopback checkpoints. [Test matrix](docs/test-matrix.md) |
-| Documentation | Keep agent context, decisions, test evidence, and launch gates in the repository so a new collaborator can reproduce the intended behavior. [Agent instructions](AGENTS.md) · [Screenshot index](screenshots/README.md) |
+| Stage | What I did and what changed | Evidence |
+| --- | --- | --- |
+| Planning | I wanted this to be usable for a real organization after the course, so I gave planning its own pass before asking for code. The first plan still left me doing too much of the Squarespace export. I sent it back with a direct instruction to capture the public pages and downloads, then reviewed the revised scope. | [Plan](PLAN.md) · [My feedback on the first plan](screenshots/prompts/05-chatgpt-migration-and-safeguarding.png) |
+| Requirements | Codex asked when to launch and who would monitor the site. I said there was no deadline, both parts should be ready before launch, and one person would watch the site. That made notification volume a product decision. Later I made the sentiment requirement testable by saying it should cover every new message and appear in the admin dashboard. | [My answers to Codex](screenshots/prompts/07-codex-owner-decisions.png) · [Sentiment follow-up](screenshots/prompts/10-codex-sentiment-scope.png) · [Personas and stories](docs/personas.md) |
+| System and UI design | Claude showed me that the spec was still leaving implementation decisions to Codex, including how cases change state and what counts as a passing permissions test. I sent that feedback back to Codex. On the UI side I could judge the header only after seeing the page, so I asked for the floating pill and liquid-glass effect during the first review. | [Claude’s critique](screenshots/prompts/12-claude-spec-review.png) · [Header revision](screenshots/prompts/16-codex-liquid-glass-header.png) |
+| Implementation | I divided the work into four previews because I wanted to see the public site before adding accounts, and try messaging and flags before approving the dashboard. After that, I sent the GitHub checkout to v0 to see what a second front-end pass would look like. That pass also gave the project a real hosted Supabase database and email verification. | [Four checkpoints](screenshots/prompts/14-codex-release-runbook.png) · [v0 Supabase integration](screenshots/prompts/20-v0-supabase-integration.png) |
+| Testing | I asked to send synthetic bad messages ourselves before telling Codex to build the admin dashboard. I wanted to see how a flag behaved in the product. The local suite added checks I could repeat, such as denying unassigned evidence and revoking sessions after suspension. All 21 local tests and lint passed. The npm registry blocked installation of Supabase dependencies for full type checking. | [My safety approval](screenshots/prompts/18-codex-safety-and-dashboard.png) · [Test matrix](docs/test-matrix.md) |
+| Documentation | I wanted each new tool to inherit the decisions I’d already made, so I passed the approved plan to Codex and used Claude’s critique to add build instructions and a test matrix. The runbook let me record what I’d actually accepted at each checkpoint. I kept the prompt screenshots so the handoffs and corrections can be followed afterward. | [Agent context](AGENTS.md) · [Runbook](docs/release-runbook.md) · [Screenshot index](screenshots/README.md) |
 
 ## 3. AI Models and Tools Used
 
-| Tool or model | Role and handoff |
-| --- | --- |
-| Google Gemini | Refined my opening assignment and vision into a planning prompt. I passed the revised prompt to ChatGPT. |
-| ChatGPT with GPT-6 Astra Max | Developed the initial software plan. I chose a higher reasoning setting for the up-front decisions about scope, safety, and release sequencing. |
-| ChatGPT Codex | Asked clarifying questions, built the application in stages, migrated content, wrote tests, and recorded verification. I gave it the approved plan and stopped after each release checkpoint to review the result. |
-| Anthropic Claude | Independently reviewed the spec as a build handoff. I brought its feedback on stack defaults, state machines, acceptance tests, and repo commands back to Codex. |
-| Vercel v0 | Took the GitHub code as context, revised the presentation, and generated the initial Supabase schema and email-auth flow for staging. I compared its output against the existing portal and release requirements. |
-| OpenAI ImageGen | Produced the illustrative peer-support photo used in the public-site design. [Image brief](docs/release-runbook.md#step-1-evidence) |
+| Tool or model | Why I chose it | What I took from it and where I exercised judgment |
+| --- | --- | --- |
+| Google Gemini | I’d heard it was good for writing. I also wanted to spread usage across tools, so I gave it the first prompt-writing pass. | Its rewrite gave my assignment brief and website idea a clearer structure. I used it as the input to ChatGPT and kept the grade rubric as my own checklist. [Initial prompt](screenshots/prompts/01-gemini-initial-planning-prompt.png) · [Refined prompt](screenshots/prompts/02-gemini-refined-planning-prompt.png) |
+| ChatGPT with GPT-6 Astra Max | I usually find ChatGPT strongest at planning and strategy. I selected Max because I was considering using the site beyond the assignment and wanted to spend more effort on the initial decisions. | It produced the plan. I approved it after restoring the Squarespace extraction task and making the safeguarding requirements more explicit. [Model selection](screenshots/prompts/03-chatgpt-model-selection.png) · [Plan revision](screenshots/prompts/05-chatgpt-migration-and-safeguarding.png) |
+| ChatGPT Codex | I chose an agent that could work directly in the checkout and handle repeated work across code, content, and tests. | I started by asking it to read the plan and ask questions. For implementation I gave it one checkpoint at a time and approved what I saw before it moved on. [First Codex prompt](screenshots/prompts/06-codex-clarifying-questions.png) · [Checkpoints](screenshots/prompts/14-codex-release-runbook.png) |
+| Anthropic Claude | I wanted a fresh review of a specification drafted with ChatGPT. I specifically asked whether Codex could build from it. | Claude identified gaps in state definitions, stack defaults, test mapping, and repo commands. I handed that critique back to Codex so those choices lived in files the next agent could read. [Independent review](screenshots/prompts/12-claude-spec-review.png) · [Handoff back to Codex](screenshots/prompts/13-codex-spec-review-handoff.png) |
+| Vercel v0 | I suspected it could give the front end a stronger design pass, so I gave it the GitHub project and asked it to follow the specs. | I compared the new look with the earlier preview and kept the floating header. I also asked v0 to set up Supabase and email verification. The hosted database contains project data, while the checked-in local messaging API still uses SQLite. [Design prompt](screenshots/prompts/19-v0-frontend-redesign.png) · [Database prompt](screenshots/prompts/20-v0-supabase-integration.png) |
+| OpenAI ImageGen | The public-site pass needed an illustration for the peer-support homepage. | The brief called for a quiet conversation in a community setting. The resulting image became the homepage hero and was reviewed alongside the rest of the public site. [Image brief and public-site evidence](docs/release-runbook.md#step-1-evidence) |
 
-The specific Gemini, Claude, and v0 model versions were not recorded in the author's notes. The evidence index links to the available original screenshots.
+The report documents the GPT-6 Astra Max setting. It does not record exact model versions for Gemini, Claude, or v0.
 
 ## 4. AI Engineering Analysis
 
