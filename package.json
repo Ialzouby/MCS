@@ -1,0 +1,33 @@
+{
+  "name": "muslim-cancer-support",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x || 26.x" },
+  "scripts": {
+    "dev": "MCS_DEMO_MODE=1 next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "build:preview": "node scripts/build-public-preview.mjs",
+    "start": "next start --hostname 127.0.0.1",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test tests/public-content.test.mjs tests/portal.test.mjs",
+    "migrate:public": "python3 scripts/import-public.py"
+  },
+  "dependencies": {
+    "lucide-react": "1.55.0",
+    "next": "16.4.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3"
+  }
+}
